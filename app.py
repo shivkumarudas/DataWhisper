@@ -3,6 +3,14 @@ import os
 from dotenv import load_dotenv
 import streamlit as st
 
+# Must be the first Streamlit command for older Streamlit versions.
+st.set_page_config(
+    page_title="DataWhisper | AI-Powered EDA",
+    layout="wide",
+    page_icon=":bar_chart:",
+    initial_sidebar_state="expanded"
+)
+
 st.cache_data.clear()
 st.cache_resource.clear()
 
@@ -36,13 +44,6 @@ def main_with_error_handling():
 # Load environment variables
 load_dotenv()
 
-# Set page config
-st.set_page_config(
-    page_title="DataWhisper | AI-Powered EDA", 
-    layout="wide", 
-    page_icon="📊", 
-    initial_sidebar_state="expanded"
-)
 
 def load_css():
     """Loads external CSS for SaaS styling."""
@@ -329,3 +330,4 @@ def main():
 
 if __name__ == "__main__":
     main_with_error_handling()
+
